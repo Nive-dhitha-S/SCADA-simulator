@@ -1,0 +1,547 @@
+{
+  "name": "Conveyor",
+  "tagType": "Folder",
+  "tags": [
+    {
+      "name": "Line",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "LineRunning",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]C1",
+          "dataType": "Boolean",
+          "documentation": "Line running"
+        },
+        {
+          "name": "EStopActive",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]C2",
+          "dataType": "Boolean",
+          "documentation": "E-stop pressed"
+        },
+        {
+          "name": "AnyAlarm",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]C3",
+          "dataType": "Boolean",
+          "documentation": "E-stop or any jam"
+        },
+        {
+          "name": "PiecesInducted",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR1",
+          "dataType": "Int4",
+          "documentation": "Pieces entered at induction"
+        },
+        {
+          "name": "GoodReads",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR2",
+          "dataType": "Int4",
+          "documentation": "Scanner good reads"
+        },
+        {
+          "name": "NoReads",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR3",
+          "dataType": "Int4",
+          "documentation": "Scanner no-reads"
+        },
+        {
+          "name": "XrayRejects",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR4",
+          "dataType": "Int4",
+          "documentation": "Pieces rejected at X-ray"
+        },
+        {
+          "name": "PiecesDelivered",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR5",
+          "dataType": "Int4",
+          "documentation": "Pieces taken off at build-up"
+        },
+        {
+          "name": "ThroughputPerHour",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR6",
+          "dataType": "Int4",
+          "documentation": "Delivered pieces per hour (last 5 min)",
+          "engUnit": "pcs/h"
+        },
+        {
+          "name": "LastWeightKg",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR7",
+          "dataType": "Float8",
+          "documentation": "Weight of last piece on the scale",
+          "scaleMode": "Linear",
+          "rawLow": 0,
+          "rawHigh": 10000,
+          "scaledLow": 0,
+          "scaledHigh": 1000,
+          "engUnit": "kg"
+        },
+        {
+          "name": "PiecesOnLine",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR8",
+          "dataType": "Int4",
+          "documentation": "Pieces currently on the line"
+        },
+        {
+          "name": "LastPieceNo",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR9",
+          "dataType": "Int4",
+          "documentation": "Last piece scanned"
+        },
+        {
+          "name": "LastReadOk",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR10",
+          "dataType": "Int4",
+          "documentation": "1 = last scan good, 0 = no-read"
+        },
+        {
+          "name": "CmdStart",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR101",
+          "dataType": "Int4",
+          "documentation": "Write 1 to start the line"
+        },
+        {
+          "name": "CmdStop",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR102",
+          "dataType": "Int4",
+          "documentation": "Write 1 to stop the line"
+        },
+        {
+          "name": "EStop",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR103",
+          "dataType": "Int4",
+          "documentation": "1 = E-stop pressed, 0 = released"
+        },
+        {
+          "name": "CmdReset",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR104",
+          "dataType": "Int4",
+          "documentation": "Write 1 to clear jams"
+        },
+        {
+          "name": "ArrivalRate",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR105",
+          "dataType": "Int4",
+          "documentation": "Pieces arriving per hour",
+          "engUnit": "pcs/h"
+        },
+        {
+          "name": "JamRate",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR106",
+          "dataType": "Int4",
+          "documentation": "Random jams per hour",
+          "engUnit": "jams/h"
+        },
+        {
+          "name": "BuildupRate",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR107",
+          "dataType": "Int4",
+          "documentation": "Pieces picked up per hour at build-up",
+          "engUnit": "pcs/h"
+        }
+      ]
+    },
+    {
+      "name": "S1_Induction",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "MotorRun",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]C11",
+          "dataType": "Boolean",
+          "documentation": "Section motor running"
+        },
+        {
+          "name": "PhotoEye",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]C12",
+          "dataType": "Boolean",
+          "documentation": "Piece at the section exit"
+        },
+        {
+          "name": "Jam",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]C13",
+          "dataType": "Boolean",
+          "documentation": "Section jammed"
+        },
+        {
+          "name": "Blocked",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]C14",
+          "dataType": "Boolean",
+          "documentation": "Piece at exit cannot move on"
+        },
+        {
+          "name": "PieceCount",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR11",
+          "dataType": "Int4",
+          "documentation": "Pieces on this section"
+        },
+        {
+          "name": "JamCount",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR12",
+          "dataType": "Int4",
+          "documentation": "Jams since start"
+        },
+        {
+          "name": "Slots",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR13",
+          "dataType": "Int4",
+          "documentation": "Bit 0..7 = slot occupied (bit 0 = entry end)"
+        }
+      ]
+    },
+    {
+      "name": "S2_Scanner",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "MotorRun",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]C21",
+          "dataType": "Boolean",
+          "documentation": "Section motor running"
+        },
+        {
+          "name": "PhotoEye",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]C22",
+          "dataType": "Boolean",
+          "documentation": "Piece at the section exit"
+        },
+        {
+          "name": "Jam",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]C23",
+          "dataType": "Boolean",
+          "documentation": "Section jammed"
+        },
+        {
+          "name": "Blocked",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]C24",
+          "dataType": "Boolean",
+          "documentation": "Piece at exit cannot move on"
+        },
+        {
+          "name": "PieceCount",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR21",
+          "dataType": "Int4",
+          "documentation": "Pieces on this section"
+        },
+        {
+          "name": "JamCount",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR22",
+          "dataType": "Int4",
+          "documentation": "Jams since start"
+        },
+        {
+          "name": "Slots",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR23",
+          "dataType": "Int4",
+          "documentation": "Bit 0..7 = slot occupied (bit 0 = entry end)"
+        }
+      ]
+    },
+    {
+      "name": "S3_Scale",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "MotorRun",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]C31",
+          "dataType": "Boolean",
+          "documentation": "Section motor running"
+        },
+        {
+          "name": "PhotoEye",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]C32",
+          "dataType": "Boolean",
+          "documentation": "Piece at the section exit"
+        },
+        {
+          "name": "Jam",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]C33",
+          "dataType": "Boolean",
+          "documentation": "Section jammed"
+        },
+        {
+          "name": "Blocked",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]C34",
+          "dataType": "Boolean",
+          "documentation": "Piece at exit cannot move on"
+        },
+        {
+          "name": "PieceCount",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR31",
+          "dataType": "Int4",
+          "documentation": "Pieces on this section"
+        },
+        {
+          "name": "JamCount",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR32",
+          "dataType": "Int4",
+          "documentation": "Jams since start"
+        },
+        {
+          "name": "Slots",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR33",
+          "dataType": "Int4",
+          "documentation": "Bit 0..7 = slot occupied (bit 0 = entry end)"
+        }
+      ]
+    },
+    {
+      "name": "S4_Xray",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "MotorRun",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]C41",
+          "dataType": "Boolean",
+          "documentation": "Section motor running"
+        },
+        {
+          "name": "PhotoEye",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]C42",
+          "dataType": "Boolean",
+          "documentation": "Piece at the section exit"
+        },
+        {
+          "name": "Jam",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]C43",
+          "dataType": "Boolean",
+          "documentation": "Section jammed"
+        },
+        {
+          "name": "Blocked",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]C44",
+          "dataType": "Boolean",
+          "documentation": "Piece at exit cannot move on"
+        },
+        {
+          "name": "PieceCount",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR41",
+          "dataType": "Int4",
+          "documentation": "Pieces on this section"
+        },
+        {
+          "name": "JamCount",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR42",
+          "dataType": "Int4",
+          "documentation": "Jams since start"
+        },
+        {
+          "name": "Slots",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR43",
+          "dataType": "Int4",
+          "documentation": "Bit 0..7 = slot occupied (bit 0 = entry end)"
+        }
+      ]
+    },
+    {
+      "name": "S5_Buildup",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "MotorRun",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]C51",
+          "dataType": "Boolean",
+          "documentation": "Section motor running"
+        },
+        {
+          "name": "PhotoEye",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]C52",
+          "dataType": "Boolean",
+          "documentation": "Piece at the section exit"
+        },
+        {
+          "name": "Jam",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]C53",
+          "dataType": "Boolean",
+          "documentation": "Section jammed"
+        },
+        {
+          "name": "Blocked",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]C54",
+          "dataType": "Boolean",
+          "documentation": "Piece at exit cannot move on"
+        },
+        {
+          "name": "PieceCount",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR51",
+          "dataType": "Int4",
+          "documentation": "Pieces on this section"
+        },
+        {
+          "name": "JamCount",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR52",
+          "dataType": "Int4",
+          "documentation": "Jams since start"
+        },
+        {
+          "name": "Slots",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[Conveyor]HR53",
+          "dataType": "Int4",
+          "documentation": "Bit 0..7 = slot occupied (bit 0 = entry end)"
+        }
+      ]
+    }
+  ]
+}

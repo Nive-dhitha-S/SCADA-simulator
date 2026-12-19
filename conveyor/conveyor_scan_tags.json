@@ -1,0 +1,111 @@
+{
+  "name": "Scan",
+  "tagType": "Folder",
+  "tags": [
+    {
+      "name": "RecordSeq",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Conveyor]HR201",
+      "dataType": "Int4",
+      "documentation": "New finished-piece record number (logging trigger)"
+    },
+    {
+      "name": "PieceNo",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Conveyor]HR202",
+      "dataType": "Int4",
+      "documentation": "Piece number"
+    },
+    {
+      "name": "AwbPrefix",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Conveyor]HR203",
+      "dataType": "Int4",
+      "documentation": "AWB airline prefix (0 = no-read)"
+    },
+    {
+      "name": "AwbSerialHi",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Conveyor]HR204",
+      "dataType": "Int4",
+      "documentation": "AWB serial, first 4 digits"
+    },
+    {
+      "name": "AwbSerialLo",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Conveyor]HR205",
+      "dataType": "Int4",
+      "documentation": "AWB serial, last 4 digits"
+    },
+    {
+      "name": "WeightKg",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Conveyor]HR206",
+      "dataType": "Float8",
+      "documentation": "Piece weight",
+      "scaleMode": "Linear",
+      "rawLow": 0,
+      "rawHigh": 10000,
+      "scaledLow": 0,
+      "scaledHigh": 1000,
+      "engUnit": "kg"
+    },
+    {
+      "name": "ReadOk",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Conveyor]HR207",
+      "dataType": "Int4",
+      "documentation": "1 = barcode read, 0 = no-read"
+    },
+    {
+      "name": "XrayResult",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Conveyor]HR208",
+      "dataType": "Int4",
+      "documentation": "1 = clear, 2 = reject"
+    },
+    {
+      "name": "Outcome",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Conveyor]HR209",
+      "dataType": "Int4",
+      "documentation": "1 = delivered, 2 = rejected"
+    },
+    {
+      "name": "QueueLength",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Conveyor]HR210",
+      "dataType": "Int4",
+      "documentation": "Records waiting to be logged"
+    },
+    {
+      "name": "RecordAck",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "opcServer": "Ignition OPC UA Server",
+      "opcItemPath": "ns=1;s=[Conveyor]HR211",
+      "dataType": "Int4",
+      "documentation": "Written by the logging script after the insert"
+    }
+  ]
+}
